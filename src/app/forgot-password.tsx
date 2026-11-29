@@ -81,7 +81,7 @@ export default function ForgotPasswordScreen() {
 
   // PASO 1: Enviar código al correo
   const handleSendCode = () => {
-    const trimmedEmail = email.trim();
+    const trimmedEmail = email.trim().toLowerCase();
     if (!trimmedEmail) {
       alerta('Correo requerido', 'Por favor ingresa tu correo electrónico.');
       return;
@@ -333,7 +333,8 @@ export default function ForgotPasswordScreen() {
                 autoCapitalize="none"
                 autoCorrect={false}
                 value={email}
-                onChangeText={setEmail}
+                onChangeText={t => setEmail(t.toLowerCase())}
+                onBlur={() => setEmail(prev => prev.trim().toLowerCase())}
                 editable={!loading}
               />
             </View>

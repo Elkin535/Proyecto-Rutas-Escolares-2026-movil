@@ -273,7 +273,7 @@ export default function AdminScreen() {
       idRol,
       nombre: v.nombre.trim(),
       apellido: v.apellido.trim(),
-      correo: v.correo.trim(),
+      correo: v.correo.trim().toLowerCase(),
       contrasena: v.contrasena,
       telefono: nulo(v.telefono),
     });
@@ -289,7 +289,7 @@ export default function AdminScreen() {
     enviar(`/Usuario/actualizar?id=${idUsuario}`, 'PUT', {
       nombre: v.nombre.trim(),
       apellido: v.apellido.trim(),
-      correo: v.correo.trim(),
+      correo: v.correo.trim().toLowerCase(),
       contrasena: nulo(v.contrasena),
       telefono: nulo(v.telefono),
     });
