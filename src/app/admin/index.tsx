@@ -18,7 +18,6 @@ import { alerta } from '../../components/Dialogo';
 import DisenadorRuta from '../../components/DisenadorRuta';
 import FormModal, { Campo, Valores } from '../../components/FormModal';
 import MapaRuta, { ParadaMapa } from '../../components/MapaRuta';
-import MenuUsuario from '../../components/MenuUsuario';
 import PerfilView from '../../components/PerfilView';
 import { Colors } from '../../constants/Colors';
 import { useTheme } from '../../context/ThemeContext';
@@ -645,7 +644,6 @@ export default function AdminScreen() {
             {vista === 'perfil' ? 'Mi perfil' : `Hola, ${usuario?.nombre || 'administrador'}`}
           </Text>
         </View>
-        <MenuUsuario usuario={usuario} rol="Administrador" />
       </View>
 
       {vista === 'perfil' ? (

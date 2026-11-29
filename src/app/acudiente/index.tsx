@@ -13,7 +13,6 @@ import {
 
 import BottomNav from '../../components/BottomNav';
 import MapaRuta, { MapaRutaRef } from '../../components/MapaRuta';
-import MenuUsuario from '../../components/MenuUsuario';
 import PanelEstudianteBottomSheet, {
   RutaInfoExtendida,
   obtenerEstadoEstudiante,
@@ -338,9 +337,6 @@ export default function AcudienteScreen() {
         <Text style={[styles.headerTitle, { color: colors.darkText }]}>
           {tab === 'inicio' ? `Hola, ${usuario?.nombre || 'acudiente'}` : 'MI PERFIL'}
         </Text>
-        <View style={[styles.headerMenu, { top: Math.max(insets.top + 8, 44) }]}>
-          <MenuUsuario usuario={usuario} rol="Acudiente" />
-        </View>
       </View>
 
       {tab === 'perfil' ? (
