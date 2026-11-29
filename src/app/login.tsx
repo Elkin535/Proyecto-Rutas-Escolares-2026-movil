@@ -63,7 +63,7 @@ export default function LoginScreen() {
   };
 
   const onChangeEmail = (text: string) => {
-    setEmail(text);
+    setEmail(text.toLowerCase());
     hideError();
   };
 
@@ -104,7 +104,7 @@ export default function LoginScreen() {
   };
 
   const handleLogin = async () => {
-    const trimmedEmail = email.trim();
+    const trimmedEmail = email.trim().toLowerCase();
     const trimmedPassword = password.trim();
 
     if (!trimmedEmail || !trimmedPassword) {
@@ -245,7 +245,10 @@ export default function LoginScreen() {
               value={email}
               onChangeText={onChangeEmail}
               onFocus={() => setFocusedField('email')}
-              onBlur={() => setFocusedField(null)}
+              onBlur={() => {
+                setFocusedField(null);
+                setEmail(prev => prev.trim().toLowerCase());
+              }}
             />
           </View>
 

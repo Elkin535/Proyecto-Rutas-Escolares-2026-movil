@@ -74,12 +74,18 @@ export default function FormModal({ visible, titulo, campos, iniciales, onCerrar
   const cambiar = (key: string, val: string) => setValores(prev => ({ ...prev, [key]: val }));
 
   const guardar = async () => {
-    const msg = validar(lista, valores);
+    const valoresLimpios = { ...valores };
+    for (const c of lista) {
+      if (c.tipo === 'correo' && valoresLimpios[c.key]) {
+        valoresLimpios[c.key] = valoresLimpios[c.key].trim().toLowerCase();
+      }
+    }
+    const msg = validar(lista, valoresLimpios);
     if (msg) return setError(msg);
     setGuardando(true);
     setError('');
     try {
-      await onGuardar(valores);
+      await onGuardar(valoresLimpios);
     } catch (e: any) {
       setError(e?.message || 'No se pudo guardar. Intenta de nuevo.');
     } finally {
@@ -145,12 +151,18 @@ export default function FormModal({ visible, titulo, campos, iniciales, onCerrar
                       },
                     ]}
                     value={valores[c.key] || ''}
-                    onChangeText={t => cambiar(c.key, t)}
+                    onChangeText={t => cambiar(c.key, c.tipo === 'correo' ? t.toLowerCase() : t)}
+                    onBlur={() => {
+                      if (c.tipo === 'correo' && valores[c.key]) {
+                        cambiar(c.key, valores[c.key].trim().toLowerCase());
+                      }
+                    }}
                     placeholder={c.placeholder || (c.tipo === 'fecha' ? 'AAAA-MM-DD' : '')}
                     placeholderTextColor={colors.placeholder}
                     secureTextEntry={c.tipo === 'clave'}
                     keyboardType={c.tipo === 'numero' ? 'number-pad' : c.tipo === 'correo' ? 'email-address' : 'default'}
                     autoCapitalize={c.tipo === 'correo' || c.tipo === 'clave' ? 'none' : 'sentences'}
+                    autoCorrect={c.tipo === 'correo' ? false : undefined}
                   />
                 )}
               </View>
