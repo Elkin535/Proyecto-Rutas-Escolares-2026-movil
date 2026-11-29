@@ -7,7 +7,6 @@ import { ActivityIndicator, Linking, RefreshControl, ScrollView, Text, Touchable
 import BottomNav from '../../components/BottomNav';
 import { alerta } from '../../components/Dialogo';
 import MapaRuta, { PlanRuta } from '../../components/MapaRuta';
-import MenuUsuario from '../../components/MenuUsuario';
 import MonitorSomnolencia from '../../components/MonitorSomnolencia';
 import PerfilView from '../../components/PerfilView';
 import { Colors } from '../../constants/Colors';
@@ -547,9 +546,6 @@ export default function ConductorScreen() {
               · {ESTADO_LABEL[estado]}
             </Text>
           )}
-        </View>
-        <View style={[styles.headerMenu, { top: Math.max(insets.top + 8, 44) }]}>
-          <MenuUsuario usuario={usuario} rol="Conductor" />
         </View>
       </View>
 
